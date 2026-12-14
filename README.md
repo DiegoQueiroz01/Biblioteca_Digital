@@ -3,8 +3,8 @@
 Base de um sistema de organização de uma biblioteca digital por coleções,
 categorias e subcategorias, com materiais digitais associados à classificação.
 
-> Este repositório contém apenas a estrutura inicial do projeto. As entidades,
-> operações e regras do sistema ainda não foram implementadas.
+> O cadastro da estrutura principal está implementado. Busca, edição, remoção,
+> menu interativo e demais operações do enunciado permanecem para etapas futuras.
 
 ## Arquitetura
 
@@ -12,21 +12,51 @@ O projeto está organizado em camadas para separar as responsabilidades:
 
 - `app`: inicialização da aplicação.
 - `presentation`: futura interação com o usuário e menu de operações.
-- `application`: futura coordenação dos casos de uso.
-- `domain`: futuro modelo de domínio e regras da biblioteca.
+- `application`: coordenação dos casos de uso, incluindo o cadastro.
+- `domain`: árvore da biblioteca, entidades e regras de associação.
 - `infrastructure`: futuras implementações de suporte, como persistência.
 
-A estrutura conceitual do domínio é uma árvore: uma coleção pode conter
-categorias, uma categoria pode conter subcategorias e materiais, e cada nó pode
-ser relacionado ao seu nó pai. O modelo deverá permitir navegar pelos filhos e
-ancestrais sem limitar a árvore a uma quantidade fixa de níveis. Os materiais
-digitais são associados à classificação e terão atributos como título, autor e
-tipo.
+A estrutura do domínio é uma árvore de nós:
 
-As funcionalidades previstas no enunciado incluem cadastro e edição, remoção
-de nós com seus descendentes, associação de itens, busca, exibição de caminhos,
-contagens e visualização da árvore. Elas serão implementadas em etapas
-posteriores, respeitando a separação entre apresentação, casos de uso e domínio.
+```text
+Biblioteca Digital
+└── Coleção
+    └── Categoria
+        ├── Subcategoria
+        │   └── Material digital
+        └── Material digital
+```
+
+Uma coleção pode conter categorias. Categorias podem conter outras categorias
+(subcategorias) e materiais digitais, sem limitar a profundidade da árvore.
+Cada nó mantém sua referência ao pai e uma lista somente para leitura dos
+filhos. Materiais digitais são folhas e guardam título, autor e tipo (`LIVRO`,
+`ARTIGO`, `VIDEO` ou `OUTRO`).
+
+## Cadastro disponível
+
+A classe `BibliotecaCadastroService` oferece os métodos para:
+
+- criar uma coleção na biblioteca;
+- criar uma categoria em uma coleção;
+- criar uma subcategoria em outra categoria;
+- cadastrar um material digital em uma categoria ou subcategoria.
+
+Exemplo de uso:
+
+```java
+BibliotecaCadastroService cadastro = new BibliotecaCadastroService();
+Colecao tecnologia = cadastro.criarColecao("Tecnologia");
+Categoria computacao = cadastro.criarCategoria(tecnologia, "Computação");
+Categoria programacao = cadastro.criarSubcategoria(computacao, "Programação");
+cadastro.cadastrarMaterial(
+        programacao, "Java para iniciantes", "Maria Souza", TipoMaterial.LIVRO);
+```
+
+As operações validam os dados obrigatórios e o tipo de associação permitido,
+mantendo automaticamente as referências entre pai e filho. As demais
+funcionalidades do enunciado — como busca, edição, remoção, contagem, exibição
+de caminhos e menu interativo — ainda não estão implementadas.
 
 ## Tecnologias
 
@@ -45,7 +75,14 @@ posteriores, respeitando a separação entre apresentação, casos de uso e dom�
     │       └── br/com/bibliotecadigital
     │           ├── app
     │           ├── application
-    │           ├── domain
+    │               │   └── BibliotecaCadastroService.java
+    ├── domain
+    │   ├── Biblioteca.java
+    │   ├── Categoria.java
+    │   ├── Colecao.java
+    │   ├── ElementoBiblioteca.java
+    │   ├── MaterialDigital.java
+    │   └── TipoMaterial.java
     │           ├── infrastructure
     │           └── presentation
     └── test
@@ -61,7 +98,8 @@ posteriores, respeitando a separação entre apresentação, casos de uso e dom�
 mvn compile
 ```
 
-## Estado atual
+Para executar os testes:
 
-Somente a estrutura Maven e os pacotes da arquitetura foram preparados. A
-aplicação ainda não possui funcionalidades implementadas.
+```bash
+mvn test
+```
