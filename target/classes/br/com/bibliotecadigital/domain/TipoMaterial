@@ -1,0 +1,9 @@
+package br.com.bibliotecadigital.domain;
+
+/** Tipo (formato) de um material digital. */
+public enum TipoMaterial {
+    LIVRO,
+    ARTIGO,
+    VIDEO,
+    OUTRO
+}

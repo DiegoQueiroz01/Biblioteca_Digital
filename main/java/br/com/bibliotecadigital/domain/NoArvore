@@ -1,0 +1,51 @@
+package br.com.bibliotecadigital.domain.arvore;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Nó de uma árvore n-ária: guarda um valor, o pai e uma lista com qualquer
+ * quantidade de filhos. As ligações são criadas pela {@link Arvore}.
+ */
+public final class NoArvore<T> {
+    private final T valor;
+    private NoArvore<T> pai;
+    private final List<NoArvore<T>> filhos = new ArrayList<>();
+
+    NoArvore(T valor) {
+        this.valor = Objects.requireNonNull(valor, "valor não pode ser nulo");
+    }
+
+    public T getValor() {
+        return valor;
+    }
+
+    public NoArvore<T> getPai() {
+        return pai;
+    }
+
+    /** Lista somente leitura. Para ligar um novo filho, use {@link Arvore#adicionar}. */
+    public List<NoArvore<T>> getFilhos() {
+        return Collections.unmodifiableList(filhos);
+    }
+
+    public boolean ehRaiz() {
+        return pai == null;
+    }
+
+    public boolean ehFolha() {
+        return filhos.isEmpty();
+    }
+
+    void ligar(NoArvore<T> filho) {
+        filhos.add(filho);
+        filho.pai = this;
+    }
+
+    @Override
+    public String toString() {
+        return String.valueOf(valor);
+    }
+}
