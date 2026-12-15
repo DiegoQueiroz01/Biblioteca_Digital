@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Objects;
 
 public abstract class ElementoBiblioteca {
-    private final String nome;
+    private String nome;
     private ElementoBiblioteca pai;
     private final List<ElementoBiblioteca> filhos = new ArrayList<>();
 
@@ -46,6 +46,31 @@ public abstract class ElementoBiblioteca {
     }
 
     protected abstract boolean aceitaFilho(ElementoBiblioteca filho);
+
+    protected final void alterarNome(String novoNome) {
+        this.nome = validarTexto(novoNome, "nome");
+    }
+
+    /**
+     * Remove este elemento da árvore. Como os descendentes só são alcançáveis
+     * a partir dele, todos saem junto (remoção em cascata).
+     */
+    public final void removerDaArvore() {
+        if (pai == null) {
+            throw new IllegalStateException("O elemento não está associado a um pai");
+        }
+        pai.filhos.remove(this);
+        pai = null;
+        desvincularDescendentes();
+    }
+
+    private void desvincularDescendentes() {
+        for (ElementoBiblioteca filho : filhos) {
+            filho.pai = null;
+            filho.desvincularDescendentes();
+        }
+        filhos.clear();
+    }
 
     private boolean contem(ElementoBiblioteca elemento) {
         if (this == elemento) {

@@ -9,6 +9,10 @@ public final class Colecao extends ElementoBiblioteca {
         return adicionarFilho(new Categoria(nome));
     }
 
+    public void renomear(String novoNome) {
+        alterarNome(novoNome);
+    }
+
     @Override
     protected boolean aceitaFilho(ElementoBiblioteca filho) {
         return filho instanceof Categoria;
