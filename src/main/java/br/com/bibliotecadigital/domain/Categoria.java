@@ -13,6 +13,10 @@ public final class Categoria extends ElementoBiblioteca {
         return adicionarFilho(new MaterialDigital(titulo, autor, tipo));
     }
 
+    public void renomear(String novoNome) {
+        alterarNome(novoNome);
+    }
+
     @Override
     protected boolean aceitaFilho(ElementoBiblioteca filho) {
         return filho instanceof Categoria || filho instanceof MaterialDigital;
