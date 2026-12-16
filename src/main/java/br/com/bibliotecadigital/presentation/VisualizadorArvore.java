@@ -1,9 +1,11 @@
 package br.com.bibliotecadigital.presentation;
 
 import java.nio.charset.Charset;
+import br.com.bibliotecadigital.domain.ElementoBiblioteca;
+import br.com.bibliotecadigital.domain.MaterialDigital;
 
 /** Desenha a árvore recursivamente (pré-ordem). */
-public class VisualizadorArvore {
+public final class VisualizadorArvore {
     private final boolean unicode;
 
     public VisualizadorArvore() {
@@ -11,26 +13,31 @@ public class VisualizadorArvore {
         unicode = Charset.forName(cs).newEncoder().canEncode("├└│─");
     }
 
-    public void exibir(No raiz) {
+    public void exibir(ElementoBiblioteca raiz) {
         System.out.println();
-        System.out.println(raiz.nome + " [0]");
+        System.out.println(raiz.getNome());
         filhos(raiz, "");
-        if (raiz.filhos.isEmpty()) System.out.println("(biblioteca vazia)");
-    }
-
-    private void filhos(No no, String prefixo) {
-        for (int i = 0; i < no.filhos.size(); i++) {
-            No f = no.filhos.get(i);
-            boolean ultimo = i == no.filhos.size() - 1;
-            String ramo = ultimo ? (unicode ? "└── " : "\\-- ") : (unicode ? "├── " : "|-- ");
-            String recuo = ultimo ? "    " : (unicode ? "│   " : "|   ");
-            System.out.println(prefixo + ramo + rotulo(f));
-            filhos(f, prefixo + recuo);
+        if (raiz.getFilhos().isEmpty()) {
+            System.out.println("(biblioteca vazia)");
         }
     }
 
-    public String rotulo(No n) {
-        if (n.material) return "* " + n.nome + " - " + n.autor + " (" + n.tipo + ") [" + n.id + "]";
-        return n.nome + " [" + n.id + "]";
+    private void filhos(ElementoBiblioteca elemento, String prefixo) {
+        for (int i = 0; i < elemento.getFilhos().size(); i++) {
+            ElementoBiblioteca filho = elemento.getFilhos().get(i);
+            boolean ultimo = i == elemento.getFilhos().size() - 1;
+            String ramo = ultimo ? (unicode ? "└── " : "\\-- ") : (unicode ? "├── " : "|-- ");
+            String recuo = ultimo ? "    " : (unicode ? "│   " : "|   ");
+            System.out.println(prefixo + ramo + rotulo(filho));
+            filhos(filho, prefixo + recuo);
+        }
+    }
+
+    public String rotulo(ElementoBiblioteca elemento) {
+        if (elemento instanceof MaterialDigital material) {
+            return "* " + material.getTitulo() + " - " + material.getAutor()
+                    + " (" + material.getTipo() + ")";
+        }
+        return elemento.getNome();
     }
 }
