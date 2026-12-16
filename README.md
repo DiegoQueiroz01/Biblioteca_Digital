@@ -72,7 +72,7 @@ java -cp target/classes br.com.bibliotecadigital.app.App
 
 ## Tecnologias
 
-- Java 17
+- Java 25
 - Maven
 
 ## Estrutura do projeto
@@ -101,7 +101,7 @@ java -cp target/classes br.com.bibliotecadigital.app.App
 
 ## Como compilar
 
-É necessário ter um JDK 17 ou superior e o Maven instalados.
+É necessário ter o JDK 25 e o Maven instalados.
 
 ```bash
 mvn compile
