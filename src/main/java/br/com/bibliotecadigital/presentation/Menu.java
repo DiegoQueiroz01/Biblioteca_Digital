@@ -42,18 +42,26 @@ public final class Menu {
     }
 
     public void iniciar() {
-        boolean executando = true;
-        while (executando && entrada.hasNextLine()) {
-            mostrarOpcoes();
-            String opcao = entrada.nextLine().trim();
-            try {
-                executando = executar(opcao);
-            } catch (IllegalArgumentException e) {
-                Mensagens.erro(e.getMessage());
-            }
+    boolean executando = true;
+
+    while (executando) {
+        mostrarOpcoes();
+
+        if (!entrada.hasNextLine()) {
+            break;
         }
-        System.out.println("Programa encerrado.");
+
+        String opcao = entrada.nextLine().trim();
+
+        try {
+            executando = executar(opcao);
+        } catch (IllegalArgumentException e) {
+            Mensagens.erro(e.getMessage());
+        }
     }
+
+    System.out.println("Programa encerrado.");
+}
 
     private void mostrarOpcoes() {
         System.out.println("\n========== BIBLIOTECA DIGITAL ==========");
